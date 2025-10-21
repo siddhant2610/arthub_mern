@@ -1,0 +1,917 @@
+
+
+ 
+
+/* ---------- Page / layout ---------- */
+
+
+ 
+
+.userprofile-root {
+
+
+ 
+
+  background-color: white; /* backgroundColor: "white" */
+
+
+ 
+
+  min-height: 100vh;      /* minHeight: "100vh" */
+
+
+ 
+
+  display: flex;          /* display: "flex" */
+
+
+ 
+
+  flex-direction: column; /* flexDirection: "column" */
+
+
+ 
+
+}
+
+
+ 
+
+.userprofile-container {
+
+
+ 
+
+  padding: 30px; /* padding: "30px" */
+
+
+ 
+
+  flex: 1;       /* flex: 1 */
+
+
+ 
+
+}
+
+
+ 
+
+/* Card that wraps profile */
+
+
+ 
+
+.profile-card {
+
+
+ 
+
+  border: 1px solid #1a1a1a; /* border: "1px solid #1a1a1a" */
+
+
+ 
+
+  border-radius: 12px;       /* borderRadius: "12px" */
+
+
+ 
+
+  padding: 1.5rem;           /* p-4 -> keep spacing consistent with bootstrap */
+
+
+ 
+
+  margin-bottom: 1rem;       /* mb-4 */
+
+
+ 
+
+}
+
+
+ 
+
+/* ---------- Profile left (avatar) ---------- */
+
+
+ 
+
+.profile-left {
+
+
+ 
+
+  text-align: center; /* textAlign: "center" */
+
+
+ 
+
+  margin-right: 30px;  /* marginRight: 30 */
+
+
+ 
+
+}
+
+
+ 
+
+.profile-pic {
+
+
+ 
+
+  width: 140px;                 /* width: 140 */
+
+
+ 
+
+  height: 140px;                /* height: 140 */
+
+
+ 
+
+  border-radius: 50%;           /* borderRadius: "50%" */
+
+
+ 
+
+  object-fit: cover;            /* objectFit: "cover" */
+
+
+ 
+
+  border: 3px solid #1a1a1a;    /* border: "3px solid #1a1a1a" */
+
+
+ 
+
+  display: inline-block;
+
+
+ 
+
+}
+
+
+ 
+
+/* File input & preview utilities */
+
+
+ 
+
+.profile-file-input {
+
+
+ 
+
+  display: block;
+
+
+ 
+
+  margin-top: 0.5rem;
+
+
+ 
+
+}
+
+
+ 
+
+.portfolio-preview {
+
+
+ 
+
+  font-size: 0.85rem;
+
+
+ 
+
+  color: #6c757d; /* muted */
+
+
+ 
+
+}
+
+
+ 
+
+/* ---------- Editing fields (reuse) ---------- */
+
+
+ 
+
+.profile-edit-input {
+
+
+ 
+
+  margin-bottom: 0.75rem; /* mb-3 */
+
+
+ 
+
+}
+
+
+ 
+
+/* ---------- Buttons sharing the red outline + white bg used in JSX ---------- */
+
+
+ 
+
+.btn-outline-red {
+
+
+ 
+
+  border: 1px solid red;   /* border: "1px solid red" */
+
+
+ 
+
+  background-color: white; /* backgroundColor: "white" */
+
+
+ 
+
+  color: #1a1a1a;          /* keep text dark */
+
+
+ 
+
+}
+
+
+ 
+
+/* Inventory button specific (keeps same look but semantically named) */
+
+
+ 
+
+.inventory-btn {
+
+
+ 
+
+  border: 1px solid red;
+
+
+ 
+
+  background-color: white;
+
+
+ 
+
+}
+
+
+ 
+
+.btn-logout-custom {
+
+
+ 
+
+  border: 1px solid red;
+
+
+ 
+
+  background-color: white;
+
+
+ 
+
+  color: #1a1a1a;
+
+
+ 
+
+}
+
+
+ 
+
+/* ---------- Artworks grid & card ---------- */
+
+
+ 
+
+.artworks-container .row {
+
+
+ 
+
+  margin-left: -0.5rem; /* small gutter normalization */
+
+
+ 
+
+  margin-right: -0.5rem;
+
+
+ 
+
+}
+
+
+ 
+
+.artwork-card {
+
+
+ 
+
+  position: relative; /* style: { position: 'relative' } */
+
+
+ 
+
+}
+
+
+ 
+
+.artwork-img {
+
+
+ 
+
+  height: 200px;      /* style: { height: 200 } */
+
+
+ 
+
+  object-fit: cover;  /* objectFit: "cover" */
+
+
+ 
+
+  width: 100%;
+
+
+ 
+
+  display: block;
+
+
+ 
+
+}
+
+
+ 
+
+/* navigation arrow buttons on artwork images */
+
+
+ 
+
+.art-arrow {
+
+
+ 
+
+  position: absolute;
+
+
+ 
+
+  top: 50%;
+
+
+ 
+
+  transform: translateY(-50%);
+
+
+ 
+
+  background: rgba(0,0,0,0.5);
+
+
+ 
+
+  color: #fff;
+
+
+ 
+
+  border: none;
+
+
+ 
+
+  border-radius: 50%;
+
+
+ 
+
+  width: 36px;
+
+
+ 
+
+  height: 36px;
+
+
+ 
+
+  display: flex;
+
+
+ 
+
+  align-items: center;
+
+
+ 
+
+  justify-content: center;
+
+
+ 
+
+  cursor: pointer;
+
+
+ 
+
+  z-index: 3;
+
+
+ 
+
+}
+
+
+ 
+
+/* left vs right helper positioning (add the helper class to element or keep inline left/right) */
+
+
+ 
+
+.art-arrow.left { left: 8px; }
+
+
+ 
+
+.art-arrow.right { right: 8px; }
+
+
+ 
+
+/* indicator dots container */
+
+
+ 
+
+.art-dots {
+
+
+ 
+
+  position: absolute;
+
+
+ 
+
+  left: 50%;
+
+
+ 
+
+  transform: translateX(-50%);
+
+
+ 
+
+  bottom: 8px;
+
+
+ 
+
+  display: flex;
+
+
+ 
+
+  gap: 6px;
+
+
+ 
+
+  z-index: 3;
+
+
+ 
+
+}
+
+
+ 
+
+.art-dots .dot {
+
+
+ 
+
+  width: 8px;
+
+
+ 
+
+  height: 8px;
+
+
+ 
+
+  border-radius: 50%;
+
+
+ 
+
+  box-shadow: 0 0 2px rgba(0,0,0,0.3);
+
+
+ 
+
+}
+
+
+ 
+
+.art-dots .dot.active {
+
+
+ 
+
+  background: rgba(255,255,255,0.95);
+
+
+ 
+
+}
+
+
+ 
+
+.art-dots .dot.inactive {
+
+
+ 
+
+  background: rgba(255,255,255,0.45);
+
+
+ 
+
+}
+
+
+ 
+
+/* ---------- New artwork upload area ---------- */
+
+
+ 
+
+.upload-area input[type="text"],
+
+
+ 
+
+.upload-area textarea,
+
+
+ 
+
+.upload-area select,
+
+
+ 
+
+.upload-area input[type="file"] {
+
+
+ 
+
+  margin-bottom: 0.5rem; /* mb-2 */
+
+
+ 
+
+}
+
+
+ 
+
+.btn-dark-primary {
+
+
+ 
+
+  background-color: #1a1a1a; /* matching inline style */
+
+
+ 
+
+  color: #fff;
+
+
+ 
+
+}
+
+
+ 
+
+/* previews for new artwork images */
+
+
+ 
+
+.art-preview {
+
+
+ 
+
+  width: 100px;
+
+
+ 
+
+  height: 100px;
+
+
+ 
+
+  object-fit: cover;
+
+
+ 
+
+  margin-right: 10px;
+
+
+ 
+
+  border-radius: 8px;
+
+
+ 
+
+}
+
+
+ 
+
+/* ---------- Orders section tweaks ---------- */
+
+
+ 
+
+.order-card {
+
+
+ 
+
+  border: 1px solid #e6e6e6;
+
+
+ 
+
+  border-radius: 10px;
+
+
+ 
+
+  padding: 12px;
+
+
+ 
+
+}
+
+
+ 
+
+.order-item-img {
+
+
+ 
+
+  width: 80px;
+
+
+ 
+
+  height: 60px;
+
+
+ 
+
+  object-fit: cover;
+
+
+ 
+
+  border-radius: 6px;
+
+
+ 
+
+  margin-right: 12px;
+
+
+ 
+
+}
+
+
+ 
+
+/* ---------- Small helpers ---------- */
+
+
+ 
+
+.text-muted-small {
+
+
+ 
+
+  font-size: 13px;
+
+
+ 
+
+  color: #666;
+
+
+ 
+
+}
+
+
+ 
+
+.btn-save-cancel {
+
+
+ 
+
+  margin-top: 0.5rem;
+
+
+ 
+
+}
+
+
+ 
+
+.community-button {
+
+    background-color: white;
+
+    border: 2px #865dff solid;
+
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+}
+
+
+ 
+
+.community-button:hover {
+
+    background-color: #865dff;
+
+    color: white;
+
+}
+
+
+ 
+
+.editProfile-button {
+
+    background-color: white;
+
+    border: 2px blue solid;
+
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+}
+
+
+ 
+
+.editProfile-button:hover {
+
+    background-color: blue;
+
+    color: white;
+
+}
+
+
+ 
+
+.inventoryButton {
+
+     background-color: white;
+
+    border: 2px green solid;
+
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+}
+
+
+
+ 
+
+.inventoryButton:hover {
+
+    background-color: green;
+
+    color: white;
+
+}
+
+
+ 
+
+.logoutButton {
+
+    background-color: red;
+
+    color: white;
+
+}
+
+.upload-user {
+  background-color: #1a1a1a;
+}
+
+.upload-user:hover {
+  background-color: #e5c9d7;
+}
+
+ 
+
+/* responsive small-screen image used in the register component (if you reuse) */
+
+
+ 
+
+@media (max-width: 767.98px) {
+
+
+ 
+
+  .mobile-register-image {
+
+
+ 
+
+    width: 60%;
+
+
+ 
+
+    max-height: 240px;
+
+
+ 
+
+    object-fit: cover;
+
+
+ 
+
+    border-radius: 8px;
+
+
+ 
+
+  }
+
+
+ 
+
+}
+

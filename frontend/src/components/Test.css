@@ -1,0 +1,105 @@
+/* ---------- Virtual Wall Modal (append to loginRegister.css) ---------- */
+.vw-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,10,10,0.55);
+  z-index: 2200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.vw-content {
+  width: min(1100px, 96%);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  background: transparent;
+}
+
+.vw-close {
+  position: absolute;
+  right: 8px;
+  top: -6px;
+  background: rgba(255,255,255,0.95);
+  color: #1a1a1a;
+  border: none;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.18);
+  z-index: 10;
+}
+
+.vw-room {
+  width: 100%;
+  height: min(68vh, 720px);
+  background-size: cover;
+  background-position: center center;
+  border-radius: 10px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+/* artwork placed on wall */
+.vw-artwork {
+  width: clamp(28%, 40%, 52%);
+  max-height: 32%;
+  min-width: 35%;
+  object-fit: cover;
+  /* transform: perspective(800px) rotateY(-6deg) scale(1); */
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+  border-radius: 4px;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  background: rgba(255,255,255,0.92);
+  padding: 6px;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.vw-artwork:hover {
+  transform: perspective(800px) rotateY(-4deg) scale(1.01);
+  box-shadow: 0 22px 48px rgba(0,0,0,0.45);
+}
+
+.vw-noimg {
+  padding: 12px 20px;
+  background: rgba(255,255,255,0.9);
+  color: #111;
+  border-radius: 6px;
+}
+
+.vw-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #fff;
+}
+
+.vw-nav {
+  background: rgba(255,255,255,0.95);
+  color: #1a1a1a;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.vw-room-label {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* responsive */
+@media (max-width: 767px) {
+  .vw-artwork { width: 72%; max-height: 60%; }
+  .vw-room { height: 52vh; }
+}

@@ -1,0 +1,47 @@
+.loginRegister-page-image {
+  background: url("../../public/loginRegister.png");
+  background-repeat: no-repeat;
+   background-size: cover;
+  background-position: center center;
+}
+
+/* Glassy card for Login/Register page (scoped to avoid affecting other cards) */
+.loginRegister-page-image .card {
+  /* semi-transparent white so the background image shows through */
+  background: rgba(255, 255, 255, 0.60) !important;
+
+  /* frosted glass blur + slight color boost */
+  backdrop-filter: blur(8px) saturate(180%);
+  -webkit-backdrop-filter: blur(8px) saturate(110%);
+
+  /* softer border matching glass */
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+
+  /* keep your existing drop shadow but slightly softer to match glass */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12) !important;
+
+  /* subtle inner glow to make the card feel lifted */
+  /* (no layout changes) */
+}
+
+/* Make sure text remains readable */
+.loginRegister-page-image .card,
+.loginRegister-page-image .card .form-label,
+.loginRegister-page-image .card .nav-link,
+.loginRegister-page-image .card .btn,
+.loginRegister-page-image .card h3 {
+  color: #1a1a1a;
+}
+
+/* Optional tiny tweak: slightly dim the placeholder image link color (keeps UI consistent) */
+.loginRegister-page-image a {
+  color: inherit;
+}
+
+.glass-form {
+  background: rgba(255, 255, 255, 0.15); /* transparent white */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(8px); /* Safari support */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+

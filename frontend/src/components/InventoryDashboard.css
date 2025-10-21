@@ -1,0 +1,52 @@
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+.deleteButtonDash {
+
+    background-color: white;
+
+    color: black;
+
+    /* border: 2px #b76262ff solid; */
+
+}
+
+
+ 
+
+.deleteButtonDash:hover {
+
+    background-color: #b76262ff;
+
+     color: white,
+
+}
+
+
+ 
+
+/* style={{"boxShadow": "10px 10px 2px 2px grey"}} */
+
+.imgCardDash {
+    object-fit: fill;
+    height: 30vh;
+
+}
+
+
+ 
+
+.card-text-body {
+
+    color: black;
+
+   
+
+}
